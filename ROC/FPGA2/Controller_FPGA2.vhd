@@ -196,7 +196,7 @@ signal TxNibbleCount : std_logic_vector (1 downto 0);
 signal PhyRxBuff_wreq,PhyRxBuff_rdreq,PhyRxBuff_Empty,HitFlag,
 		 PhyRxBuff_Full,iCRS,PhyRxBuff_RdStat : std_logic_vector (7 downto 0);
 signal RxBuffRst,FMRxBuffRst : std_logic;
-Signal PhyRxBuff_RdCnt : Array_8x14;
+Signal PhyRxBuff_RdCnt : Array_8x13;
 signal PhyRxBuff_Out : Array_8x16;
 signal RxPipeline : Array_3x8x16;
 signal RxNibbleCount,RxClkDL,iRxDV : Array_8x2;
@@ -1871,14 +1871,14 @@ iCD <= "00000" & DatReqBuff_Empty & "00" & DDRRd_en & PhyDatSel & DDRWrt_En & "0
 		 & SDCalDn & SD_RstO when DDRStatAddr,
 	    SMIRdReg0 when SMIRdDataAd0,
 		 SMIRdReg1 when SMIRdDataAd1,
-		 "00" & PhyRxBuff_RdCnt(0) when PhyRxWdUsedRdAddr(0),
-		 "00" & PhyRxBuff_RdCnt(1) when PhyRxWdUsedRdAddr(1),
-		 "00" & PhyRxBuff_RdCnt(2) when PhyRxWdUsedRdAddr(2),
-		 "00" & PhyRxBuff_RdCnt(3) when PhyRxWdUsedRdAddr(3),
-		 "00" & PhyRxBuff_RdCnt(4) when PhyRxWdUsedRdAddr(4),
-		 "00" & PhyRxBuff_RdCnt(5) when PhyRxWdUsedRdAddr(5),
-		 "00" & PhyRxBuff_RdCnt(6) when PhyRxWdUsedRdAddr(6),
-		 "00" & PhyRxBuff_RdCnt(7) when PhyRxWdUsedRdAddr(7),
+		 "000" & PhyRxBuff_RdCnt(0) when PhyRxWdUsedRdAddr(0),
+		 "000" & PhyRxBuff_RdCnt(1) when PhyRxWdUsedRdAddr(1),
+		 "000" & PhyRxBuff_RdCnt(2) when PhyRxWdUsedRdAddr(2),
+		 "000" & PhyRxBuff_RdCnt(3) when PhyRxWdUsedRdAddr(3),
+		 "000" & PhyRxBuff_RdCnt(4) when PhyRxWdUsedRdAddr(4),
+		 "000" & PhyRxBuff_RdCnt(5) when PhyRxWdUsedRdAddr(5),
+		 "000" & PhyRxBuff_RdCnt(6) when PhyRxWdUsedRdAddr(6),
+		 "000" & PhyRxBuff_RdCnt(7) when PhyRxWdUsedRdAddr(7),
 		 PhyRxBuff_Out(0) when PhyRxRdAddr(0),
 		 PhyRxBuff_Out(1) when PhyRxRdAddr(1),
 		 PhyRxBuff_Out(2) when PhyRxRdAddr(2),

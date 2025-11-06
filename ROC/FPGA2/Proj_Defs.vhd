@@ -316,7 +316,7 @@ COMPONENT PhyRxBuff
     dout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     full : OUT STD_LOGIC;
     empty : OUT STD_LOGIC;
-    rd_data_count : OUT STD_LOGIC_VECTOR(13 DOWNTO 0));
+    rd_data_count : OUT STD_LOGIC_VECTOR(12 DOWNTO 0));
 END COMPONENT;
 
 COMPONENT FEBRx_test_Buff
@@ -330,7 +330,7 @@ COMPONENT FEBRx_test_Buff
     dout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     full : OUT STD_LOGIC;
     empty : OUT STD_LOGIC;
-    rd_data_count : OUT STD_LOGIC_VECTOR(13 DOWNTO 0));
+    rd_data_count : OUT STD_LOGIC_VECTOR(12 DOWNTO 0));
 END COMPONENT;
 
 COMPONENT HeaderBuff
