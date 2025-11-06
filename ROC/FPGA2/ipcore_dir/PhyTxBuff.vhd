@@ -22,7 +22,7 @@
 --    devices, or systems.  Use in such applications are expressly            --
 --    prohibited.                                                             --
 --                                                                            --
---    (c) Copyright 1995-2018 Xilinx, Inc.                                    --
+--    (c) Copyright 1995-2025 Xilinx, Inc.                                    --
 --    All rights reserved.                                                    --
 --------------------------------------------------------------------------------
 --------------------------------------------------------------------------------
@@ -51,7 +51,7 @@ ENTITY PhyTxBuff IS
     dout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     full : OUT STD_LOGIC;
     empty : OUT STD_LOGIC;
-    wr_data_count : OUT STD_LOGIC_VECTOR(9 DOWNTO 0)
+    wr_data_count : OUT STD_LOGIC_VECTOR(10 DOWNTO 0)
   );
 END PhyTxBuff;
 
@@ -68,7 +68,7 @@ COMPONENT wrapped_PhyTxBuff
     dout : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     full : OUT STD_LOGIC;
     empty : OUT STD_LOGIC;
-    wr_data_count : OUT STD_LOGIC_VECTOR(9 DOWNTO 0)
+    wr_data_count : OUT STD_LOGIC_VECTOR(10 DOWNTO 0)
   );
 END COMPONENT;
 
@@ -176,7 +176,7 @@ END COMPONENT;
       c_implementation_type_wrch => 1,
       c_init_wr_pntr_val => 0,
       c_interface_type => 0,
-      c_memory_type => 1,
+      c_memory_type => 2,
       c_mif_file_name => "BlankString",
       c_msgon_val => 1,
       c_optimization_mode => 0,
@@ -246,7 +246,7 @@ END COMPONENT;
       c_wach_type => 0,
       c_wdch_type => 0,
       c_wr_ack_low => 0,
-      c_wr_data_count_width => 10,
+      c_wr_data_count_width => 11,
       c_wr_depth => 1024,
       c_wr_depth_axis => 1024,
       c_wr_depth_rach => 16,
