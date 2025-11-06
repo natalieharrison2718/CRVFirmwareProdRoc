@@ -491,7 +491,7 @@ Debug(4) <= FEBRxOut(0).Done;
 Debug(5) <= FEBRxBuff_rdreq(0);
 Debug(6) <= FMRx(0);
 
-Gen_FEBRxBuffs : for i in 0 to 5 generate
+Gen_FEBRxBuffs : for i in 0 to 3 generate
 -- 4k deep input buffers for eight Rx Phy channels
 FEBRx_Buff : PhyRxBuff
   PORT MAP (rst => RxBuffRst, rd_clk => SysClk,
@@ -502,7 +502,7 @@ FEBRx_Buff : PhyRxBuff
 	 rd_data_count => PhyRxBuff_RdCnt(i));
 end generate;
 
-Gen_FEBRxBuffs_test : for i in 6 to 7 generate
+Gen_FEBRxBuffs_test : for i in 4 to 7 generate
 
 FEBRx_Buff_test : FEBRx_test_Buff
   PORT MAP (rst => RxBuffRst, rd_clk => SysClk,
